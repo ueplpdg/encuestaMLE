@@ -118,6 +118,78 @@ select, input[type=email], input[type=text] { width: 100%; font: inherit; paddin
 .done { display: grid; gap: 18px; }
 .done .big { font-family: var(--f-display); font-size: 2rem; font-weight: 800; }
 footer { margin-top: 40px; font-size: .82rem; color: var(--ink-2); display: grid; gap: 4px; }
+
+/* =================== TEMA VIVO: madera cálida + verde bosque =================== */
+:root {
+  --bg: #FFF8EF; --surface: #FFFFFF; --surface-2: #FFF4E6; --ink: #2B1D12; --ink-2: #6E5846;
+  --line: #EEDCC6; --timber: #D2691A; --timber-2: #F2A03D; --timber-ink: #FFFFFF; --timber-soft: #FFE8CF;
+  --blueprint: #1E6B50; --focus: #1E6B50; --hero-a: #1B5A43; --hero-b: #2F8462; --hero-ink: #FFFFFF; --hero-accent: #FFD08A;
+  --lam-a: #F0C48C; --lam-b: #DFA463; --lam-glue: #9C5F2A; --shadow: rgba(120, 66, 16, .16);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #16110D; --surface: #211913; --surface-2: #2A2018; --ink: #F8EEE3; --ink-2: #CDB7A2;
+  --line: #3E3126; --timber: #F2933F; --timber-2: #FFB766; --timber-ink: #1E1107; --timber-soft: #45301C;
+  --blueprint: #72D1A8; --focus: #72D1A8; --hero-a: #123D2E; --hero-b: #1D5C45; --hero-ink: #F3FFF9; --hero-accent: #FFC46E;
+  --lam-a: #9A6C40; --lam-b: #7E5532; --lam-glue: #4A2F18; --shadow: rgba(0, 0, 0, .45); } }
+:root[data-theme="dark"] {
+  --bg: #16110D; --surface: #211913; --surface-2: #2A2018; --ink: #F8EEE3; --ink-2: #CDB7A2;
+  --line: #3E3126; --timber: #F2933F; --timber-2: #FFB766; --timber-ink: #1E1107; --timber-soft: #45301C;
+  --blueprint: #72D1A8; --focus: #72D1A8; --hero-a: #123D2E; --hero-b: #1D5C45; --hero-ink: #F3FFF9; --hero-accent: #FFC46E;
+  --lam-a: #9A6C40; --lam-b: #7E5532; --lam-glue: #4A2F18; --shadow: rgba(0, 0, 0, .45); }
+body { background: radial-gradient(1200px 500px at 85% -10%, color-mix(in srgb, var(--timber-2) 22%, transparent), transparent 70%), var(--bg); background-attachment: fixed; }
+.glulam { height: 46px; margin-bottom: 18px; }
+.glulam span { background: rgba(255,255,255,.85); border-radius: 999px; padding: 2px 10px; }
+.brand b { color: var(--blueprint); }
+.theme-btn { background: var(--surface); }
+/* encabezado de cada página como "hero" */
+.formhead { background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: var(--hero-ink); border-radius: 22px; padding: 22px 22px 18px;
+  box-shadow: 0 18px 40px -22px var(--shadow); position: relative; overflow: hidden; gap: 12px; }
+.formhead::after { content: ""; position: absolute; right: -40px; top: -30px; width: 190px; height: 120px; transform: rotate(-12deg); opacity: .22;
+  background: repeating-linear-gradient(180deg, var(--lam-a) 0 10px, var(--lam-glue) 10px 12px, var(--lam-b) 12px 22px, var(--lam-glue) 22px 24px); border-radius: 10px; }
+.formhead > * { position: relative; z-index: 1; }
+.formhead .eyebrow { color: var(--hero-accent); }
+.formhead h2 { color: var(--hero-ink); font-size: clamp(1.35rem, 4.4vw, 1.8rem); font-weight: 800; }
+.progress { height: 10px; background: rgba(255,255,255,.22); }
+.progress i { background: linear-gradient(90deg, var(--timber-2), var(--hero-accent)); box-shadow: 0 0 12px rgba(255,200,120,.6); }
+.pageinfo { color: rgba(255,255,255,.88); gap: 12px; }
+.pageinfo span:first-child { white-space: nowrap; }
+.pageinfo span:last-child { text-align: right; }
+/* tarjeta de preguntas */
+.page { border: 0; border-radius: 22px; padding: 24px; box-shadow: 0 14px 36px -24px var(--shadow), 0 1px 0 var(--line); }
+.page-intro h3 { display: flex; align-items: center; gap: 12px; font-size: 1.3rem; }
+.badge { display: inline-grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; font: 800 1.05rem var(--f-display);
+  color: var(--timber-ink); background: linear-gradient(135deg, var(--timber), var(--timber-2)); box-shadow: 0 6px 14px -6px var(--timber); }
+.q { padding: 18px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); }
+.q legend { float: left; width: 100%; font-size: 1.06rem; }
+.q legend + * { clear: both; }
+.q legend .qid { display: inline-block; background: var(--timber-soft); color: var(--timber); border-radius: 999px; padding: 1px 9px; font-weight: 600; }
+.q.invalid { outline-offset: 2px; }
+.opt { background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; transition: transform .15s, border-color .15s, background .15s; }
+.opt:hover { transform: translateY(-1px); border-color: var(--timber-2); }
+.opt:has(input:checked) { background: var(--timber-soft); border-color: var(--timber); box-shadow: 0 6px 16px -10px var(--timber); font-weight: 600; }
+select, input[type=email], input[type=text] { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; }
+select:focus, input:focus { border-color: var(--timber); }
+.grow { border-bottom: 1px dashed var(--line); }
+.grow .rl { font-weight: 600; }
+.seg { gap: 6px; }
+.seg span { min-width: 46px; height: 42px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 600; transition: transform .12s, background .12s; }
+.seg label:nth-child(2) span { background: color-mix(in srgb, var(--timber) 6%, var(--surface)); }
+.seg label:nth-child(3) span { background: color-mix(in srgb, var(--timber) 12%, var(--surface)); }
+.seg label:nth-child(4) span { background: color-mix(in srgb, var(--timber) 18%, var(--surface)); }
+.seg label:nth-child(5) span { background: color-mix(in srgb, var(--timber) 26%, var(--surface)); }
+.seg label:hover span { transform: translateY(-1px); border-color: var(--timber-2); }
+.seg label input:checked + span { background: linear-gradient(135deg, var(--timber), var(--timber-2)); color: var(--timber-ink); border-color: var(--timber); transform: scale(1.06); box-shadow: 0 6px 14px -6px var(--timber); }
+.secrow { background: var(--surface); border-radius: 14px; }
+.btn { border-width: 1.5px; transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: linear-gradient(135deg, var(--timber), var(--timber-2)); border-color: transparent; box-shadow: 0 10px 22px -10px var(--timber); font-weight: 700; }
+.done { background: var(--surface); border-radius: 22px; padding: 28px 24px; box-shadow: 0 14px 36px -24px var(--shadow); text-align: center; justify-items: center; }
+.done .check { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; font-size: 2.4rem; color: #fff;
+  background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); box-shadow: 0 12px 26px -12px var(--hero-b); animation: pop .5s ease-out; }
+.done .big { color: var(--ink); }
+.done .muted { max-width: 52ch; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (max-width: 480px) { .page { padding: 16px; } .q { padding: 14px; } .formhead { padding: 18px 16px 14px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -158,25 +230,23 @@ const BARRERAS = ["Costo", "Falta de normativa ecuatoriana específica", "Descon
   "Poca oferta o pocos proveedores", "Falta de información técnica de los fabricantes",
   "Falta de objetos BIM o bibliotecas para modelarla", "Preferencia del cliente por hormigón o acero",
   "Durabilidad o mantenimiento", "Comportamiento ante el fuego"];
-const DATOS = ["Dimensiones (base, altura, longitud)", "Especie de madera", "Clase resistente",
-  "Módulo de elasticidad y resistencias", "Luz máxima admisible por uso", "Contenido de humedad",
-  "Tratamiento o inmunización", "Fabricante y código de producto", "Precio referencial",
-  "Volumen y área de impregnación", "Enlace a la ficha técnica", "Huella de carbono (kgCO₂e)"];
+const DATOS = ["Dimensiones (base, altura, longitud)", "Especie de madera", "Clase resistente o grado estructural",
+  "Módulo de elasticidad y resistencias", "Luz máxima admisible por uso", "Tratamiento o inmunización",
+  "Fabricante y código de producto", "Precio referencial", "Huella de carbono (kgCO₂e)"];
 
 /* =================== INSTRUMENTO B – PROFESIONALES =================== */
 const FORM_B = {
   key: "B", name: "Encuesta para profesionales", sheet: "Encuesta profesionales",
   title: "Uso e información de estructuras de madera y MLE (madera laminada encolada)",
-  intro: "Este cuestionario forma parte del trabajo de titulación de la Maestría en Gerencia de Proyectos BIM de la Universidad de Cuenca. Busca conocer cómo usan y representan los profesionales los elementos estructurales de madera, en especial las vigas de MLE (madera laminada encolada), qué problemas de información enfrentan y qué datos necesitan. Está dirigido a arquitectos, ingenieros civiles y constructores. Es anónimo y las respuestas se usarán solo con fines académicos. Casi todas las preguntas son de selección. Tiempo estimado: 10 a 12 minutos.",
+  intro: "Este cuestionario forma parte del trabajo de titulación de la Maestría en Gerencia de Proyectos BIM de la Universidad de Cuenca. Su objetivo es conocer qué luces, secciones y maderas usan los profesionales en estructuras de madera y MLE (madera laminada encolada), y qué información necesitan en sus modelos, para desarrollar una familia paramétrica de Revit de vigas de MLE. Está dirigido a arquitectos, ingenieros civiles y constructores. Es anónimo y las respuestas se usarán solo con fines académicos. Casi todas las preguntas son de selección. Tiempo estimado: 6 a 8 minutos.",
   pages: [
     { title: "Bloque 1 – Perfil", questions: [
         { id: "B1", short: "Profesión", type: "single", title: "Profesión", options: ["Arquitecto/a", "Ingeniero/a civil", "Constructor/a", "Otra profesión"] },
         { id: "B2", short: "Años de experiencia", type: "single", title: "Años de experiencia profesional", options: ["Menos de 5", "5 a 10", "11 a 20", "Más de 20"] },
         { id: "B3", short: "Provincia", type: "select", title: "Provincia donde ejerce principalmente", options: PROVINCIAS },
-        { id: "B4", short: "Uso de programas", type: "level", title: "¿Con qué frecuencia usa cada programa?",
-          help: "1 = lo uso muy poco · 5 = es el que más uso. Puede repetir el mismo número. Marque «No lo uso» si corresponde.",
-          rows: ["Revit", "ArchiCAD", "AutoCAD u otro programa solo 2D", "SketchUp", "ETABS o SAP2000", "Robot Structural Analysis"],
-          cols: ["No lo uso"].concat(N15) }] },
+        { id: "B4", short: "Programas que usa", type: "multi", title: "¿Qué programas usa habitualmente en sus proyectos?",
+          help: "Puede marcar más de una opción.", exclusive: "Ninguno de estos",
+          options: ["Revit", "ArchiCAD", "AutoCAD u otro programa solo 2D", "SketchUp", "Programa de cálculo estructural (ETABS, SAP2000, Robot u otro)", "Ninguno de estos"] }] },
     { title: "Bloque 2 – Experiencia con MLE (madera laminada encolada)", questions: [
         { id: "B5", short: "Ha usado MLE", type: "single", title: "¿Ha usado MLE (madera laminada encolada) en sus proyectos?",
           options: ["Sí, en proyectos construidos", "Sí, solo en diseños o anteproyectos", "No, pero la usaría", NO_USE] },
@@ -184,72 +254,69 @@ const FORM_B = {
           title: "¿Quién es su principal proveedor de MLE (madera laminada encolada)?",
           options: ["Madebu", "Madel", "Madetec", "Otro proveedor nacional", "MLE importada", "La fabrica mi propia empresa", "Todavía no la he comprado (solo diseño)"] }] },
     { title: "Motivo", when: a => a.B5 === NO_USE, final: true, questions: [
-        { id: "B5.1", short: "Motivos para no usar MLE", type: "level", title: "¿Qué tan importante es cada motivo para no usar MLE (madera laminada encolada)?",
-          help: "1 = poco importante · 5 = muy importante. Puede repetir el mismo número.", rows: BARRERAS.concat(["Otro motivo"]), cols: N15 }] },
-    { title: "Bloque 3 – Experiencia con estructuras de madera", when: a => a.B5 !== NO_USE,
-      intro: "Desde esta sección, las preguntas se refieren a elementos estructurales de madera en general: madera aserrada, MLE (madera laminada encolada) u otros productos de madera.",
+        { id: "B5.1", short: "Motivos para no usar MLE", type: "multi", max: 3, title: "¿Cuáles son sus principales motivos para no usar MLE (madera laminada encolada)?",
+          help: "Marque hasta tres.", options: BARRERAS.concat(["Otro motivo"]) }] },
+    { title: "Bloque 3 – Sus proyectos en madera", when: a => a.B5 !== NO_USE,
+      intro: "Desde aquí, las preguntas se refieren a estructuras de madera en general: madera aserrada, MLE (madera laminada encolada) u otros productos de madera.",
       questions: [
         { id: "B6", short: "Proyectos con madera estructural", type: "single", title: "¿En cuántos proyectos ha utilizado elementos estructurales de madera?",
           options: ["Ninguno todavía", "1 a 2", "3 a 5", "6 a 10", "Más de 10"] },
         { id: "B7", short: "Frecuencia por elemento", type: "level", title: "¿Con qué frecuencia usa (o usaría) la madera en cada elemento estructural?",
           help: "1 = muy poco frecuente · 5 = muy frecuente. Puede repetir el mismo número.",
-          rows: ["Vigas de entrepiso", "Vigas de cubierta", "Columnas o pilares", "Cerchas o armaduras", "Paneles de piso o pared"], cols: N15 }] },
-    { title: "Bloque 4 – Sus proyectos en madera", when: a => a.B5 !== NO_USE, questions: [
-        { id: "B8", short: "Tipos de edificación", type: "multi", when: conProyectos, title: "¿En qué tipos de edificaciones ha usado MLE (madera laminada encolada) o estructura de madera?",
+          rows: ["Vigas de entrepiso", "Vigas de cubierta", "Columnas o pilares", "Otros (cerchas, paneles)"], cols: N15 },
+        { id: "B8", short: "Tipos de edificación", type: "multi", when: conProyectos,
+          title: "¿En qué tipos de edificaciones ha usado MLE (madera laminada encolada) o estructura de madera?",
           help: "Puede marcar más de una opción.",
           options: ["Vivienda", "Oficinas", "Pérgolas", "Edificios institucionales", "Hoteles", "Clubes campestres", "Otro tipo de edificación"] },
         { id: "B9", short: "Número máximo de pisos", type: "single", when: conProyectos,
           title: "En las edificaciones en que ha usado MLE (madera laminada encolada) o estructura de madera, ¿hasta cuántos pisos ha tenido su proyecto?",
-          options: ["1 planta", "2 plantas", "3 plantas", "Más de 3 plantas"] },
+          options: ["1 planta", "2 plantas", "3 plantas", "Más de 3 plantas"] }] },
+    { title: "Bloque 4 – Luces y secciones", when: a => a.B5 !== NO_USE, questions: [
         { id: "B10", short: "Luces más frecuentes", type: "level",
           title: "¿Qué luces propone para el modelo arquitectónico de sus proyectos en madera? Si es ingeniero(a) o constructor(a): ¿qué luces le ha tocado ejecutar con mayor frecuencia en sus proyectos?",
           help: "5 = la que usa con mayor frecuencia · 1 = la que usa con menor frecuencia. Puede repetir el mismo número.",
-          rows: LUCES_B10, cols: N15 }] },
-    { title: "Bloque 5 – Secciones de vigas que usa", when: a => a.B5 !== NO_USE && conProyectos(a), questions: [
-        { id: "B10.1", short: "Sección más usada", type: "secgrid", figure: true,
+          rows: LUCES_B10, cols: N15 },
+        { id: "B10.1", short: "Sección más usada", type: "secgrid", figure: true, when: conProyectos,
           title: "Según su experiencia, ¿qué sección (base × altura) usa con mayor frecuencia para cada luz?",
           help: "Medidas en centímetros. Llene solo las luces que ha usado y deje en blanco las demás. Si no recuerda la medida exacta, elija la más cercana.",
           rows: LUCES_SEC }] },
-    { title: "Bloque 6 – Madera y barreras", when: a => a.B5 !== NO_USE, questions: [
-        { id: "B11", short: "Tipo de madera", type: "multi", title: "¿Qué tipo de madera usa (o usaría) con frecuencia para la ejecución de sus proyectos con MLE (madera laminada encolada) o estructura de madera?",
-          help: "Puede marcar más de una opción.",
-          options: ["Pino", "Teca", "Seique", "Eucalipto", OTRA_MADERA] },
-        { id: "B11.1", short: "Otro tipo de madera", type: "text", when: a => Array.isArray(a.B11) && a.B11.includes(OTRA_MADERA),
+    { title: "Bloque 5 – Madera y modelado", when: a => a.B5 !== NO_USE, questions: [
+        { id: "B11", short: "Tipo de madera", type: "level", anyRows: true,
+          title: "¿Qué tipo de madera usa (o usaría) con frecuencia para la ejecución de sus proyectos con MLE (madera laminada encolada) o estructura de madera?",
+          help: "Califique solo las maderas que usa: 5 = la que más usa · 1 = la que menos usa. Deje en blanco las que no usa. Para borrar una calificación, vuelva a pulsar el mismo número.",
+          rows: ["Pino", "Teca", "Seique", "Eucalipto", OTRA_MADERA], cols: N15 },
+        { id: "B11.1", short: "Otro tipo de madera", type: "text", when: a => !!(a.B11 && a.B11[OTRA_MADERA]),
           title: "Especifique el otro tipo de madera", placeholder: "Por ejemplo: laurel, chanul, guayacán…" },
-        { id: "B12", short: "Barreras", type: "level", title: "¿Qué importancia tiene para usted cada una de estas barreras que limitan el uso de elementos estructurales de madera?",
-          help: "1 = poco importante · 5 = muy importante. Puede repetir el mismo número.", rows: BARRERAS, cols: N15 }] },
-    { title: "Bloque 7 – Modelado de estructuras de madera", when: a => a.B5 !== NO_USE, questions: [
-        { id: "B13", short: "Representación en el modelo", type: "multi", title: "¿Cómo representa (o representaría) los elementos estructurales de madera en su modelo?",
+        { id: "B12", short: "Representación en el modelo", type: "multi", title: "¿Cómo representa (o representaría) los elementos estructurales de madera en su modelo?",
           help: "Puede marcar más de una opción.",
           options: ["Con un objeto genérico del programa", "Con una familia u objeto de otro material, adaptado", "Con una familia u objeto propio, creado por mí o por mi oficina",
-                    "Con un objeto descargado de un fabricante o de una biblioteca", "Solo en dibujo 2D", "Nunca he modelado elementos de madera"] },
-        { id: "B14", short: "Fuente de propiedades", type: "multi", title: "¿De dónde obtiene las propiedades de la madera estructural (secciones, módulo de elasticidad, resistencias)?",
-          help: "Marque todas las que apliquen.",
-          options: ["Fichas técnicas del fabricante", "Normas ecuatorianas (NEC-SE-MD)", "Normas extranjeras", "Bibliografía o tesis", "Asumo valores de referencia", "No las incorporo al modelo"] }] },
-    { title: "Bloque 8 – Información que necesita", when: a => a.B5 !== NO_USE, questions: [
-        { id: "B15", short: "Importancia del dato", type: "level", title: "En un objeto de viga de madera estructural, ¿qué importancia tiene cada dato?",
+                    "Con un objeto descargado de un fabricante o de una biblioteca", "Solo en dibujo 2D", "Nunca he modelado elementos de madera"] }] },
+    { title: "Bloque 6 – Información que necesita en la familia", when: a => a.B5 !== NO_USE, questions: [
+        { id: "B13", short: "Importancia del dato", type: "level", title: "En un objeto de viga de madera estructural, ¿qué importancia tiene cada dato?",
           help: "1 = nada importante · 5 = imprescindible. Puede repetir el mismo número.", rows: DATOS, cols: N15 },
-        { id: "B16", short: "Propósito del dato", type: "checkmatrix", title: "¿Para qué propósitos necesita cada dato?",
+        { id: "B14", short: "Propósito del dato", type: "checkmatrix", title: "¿Para qué propósitos necesita cada dato? (opcional)",
           help: "Marque los propósitos que correspondan en cada fila. Deje la fila sin marcar si no lo necesita.", rows: DATOS,
           cols: ["Diseño y coordinación", "Cuantificación", "Adquisición al fabricante"], required: false }] },
-    { title: "Bloque 9 – Percepción sobre la información", when: a => a.B5 !== NO_USE, questions: [
-        { id: "B17", short: "Grado de acuerdo", type: "level", title: "Indique su grado de acuerdo con cada afirmación",
+    { title: "Bloque 7 – Barreras y percepción", when: a => a.B5 !== NO_USE, questions: [
+        { id: "B15", short: "Barreras principales", type: "multi", max: 3,
+          title: "¿Cuáles son las principales barreras que limitan el uso de elementos estructurales de madera?",
+          help: "Marque hasta tres.", options: BARRERAS },
+        { id: "B16", short: "Grado de acuerdo", type: "level", title: "Indique su grado de acuerdo con cada afirmación",
           help: "1 = totalmente en desacuerdo · 5 = totalmente de acuerdo.",
           rows: ["Transcribo manualmente al modelo los datos del fabricante de la madera.",
                  "La información disponible sobre madera estructural para modelar es suficiente.",
                  "He tenido errores u omisiones en cantidades o especificaciones de elementos de madera por falta de información en el modelo.",
-                 "Al exportar el modelo (IFC o programas de análisis), las propiedades de la madera se pierden o deben reingresarse.",
-                 "Sería útil contar con objetos de madera estructural con información verificada del producto nacional."], cols: N15 }] },
-    { title: "Bloque 10 – Cierre", when: a => a.B5 !== NO_USE, questions: [
-        { id: "B18", short: "Usaría la familia", type: "single", title: "¿Usaría una familia de Revit de vigas de MLE (madera laminada encolada) con información verificada del producto nacional?",
+                 "Al exportar el modelo (IFC o programas de análisis), las propiedades de la madera se pierden o deben reingresarse."], cols: N15 }] },
+    { title: "Bloque 8 – Cierre", when: a => a.B5 !== NO_USE, questions: [
+        { id: "B17", short: "Usaría la familia", type: "single", title: "¿Usaría una familia de Revit de vigas de MLE (madera laminada encolada) con información verificada de productores nacionales?",
           options: ["Sí", "Tal vez", "No"] },
-        { id: "B19", short: "Asistiría a la difusión", type: "single",
+        { id: "B18", short: "Asistiría a la difusión", type: "single",
           title: "¿Estaría dispuesto(a) a asistir a una reunión o clase, virtual o presencial, para la difusión del estudio y del desarrollo de la familia?",
           options: DIFUSION }] },
-    { title: "Invitación", when: a => a.B5 !== NO_USE && typeof a.B19 === "string" && a.B19.startsWith("Sí"),
+    { title: "Invitación", when: a => a.B5 !== NO_USE && typeof a.B18 === "string" && a.B18.startsWith("Sí"),
       intro: "Le enviaremos la fecha y el enlace o lugar de la reunión. Su correo se usará solo para esta invitación.",
       questions: [
-        { id: "B20", short: "Correo para la invitación", type: "email", title: "Correo electrónico para enviarle la invitación" }] }
+        { id: "B19", short: "Correo para la invitación", type: "email", title: "Correo electrónico para enviarle la invitación" }] }
   ]
 };
 
@@ -273,6 +340,11 @@ function startForm() {
   renderPage();
 }
 
+function blockTitle(t) {
+  const m = /^Bloque (\d+) – (.*)$/.exec(t);
+  return m ? `<span class="badge">${m[1]}</span><span>${esc(m[2])}</span>` : esc(t);
+}
+
 function renderPage(keep) {
   const vis = visiblePages();
   const idx = vis.findIndex(o => o.i === state.page);
@@ -288,7 +360,7 @@ function renderPage(keep) {
     </div>
     <form class="page" id="pageForm" novalidate>
       <div class="page-intro">
-        <h3>${esc(cur.title)}</h3>
+        <h3>${blockTitle(cur.title)}</h3>
         ${state.page === 0 ? `<p>${esc(state.form.intro)}</p>` : ""}
         ${cur.intro ? `<p>${esc(cur.intro)}</p>` : ""}
         ${cur.context ? `<div class="context">${esc(cur.context)}</div>` : ""}
@@ -410,6 +482,13 @@ function bindInputs(page) {
       state.answers[q.id] = v; save();
     }));
     if (q.type === "select" || q.type === "email" || q.type === "text") { const el = fs.querySelector("select, input"); el.addEventListener("input", () => { state.answers[q.id] = el.value; save(); }); }
+    if (q.anyRows) fs.querySelectorAll("input").forEach(i => {
+      i.addEventListener("pointerdown", () => { i.dataset.was = i.checked ? "1" : ""; });
+      i.addEventListener("click", () => {
+        if (i.dataset.was !== "1") return; i.dataset.was = ""; i.checked = false;
+        const cur = Object.assign({}, state.answers[q.id] || {}); delete cur[i.dataset.row]; state.answers[q.id] = cur; save();
+      });
+    });
     if (q.type === "rank" || q.type === "level") fs.querySelectorAll("input").forEach(i => i.addEventListener("change", () => {
       const cur = Object.assign({}, state.answers[q.id] || {});
       if (q.type === "rank") {   // un número por fila: si ya estaba usado, se libera en la otra fila
@@ -444,7 +523,8 @@ function validate(page) {
       if (q.type === "text" && !(a && a.trim())) msg = "Escriba una respuesta.";
       if (q.type === "secgrid" && !q.rows.some(r => SEC_PARTS.some(([k]) => secVal(a && a[r], k)))) msg = "Indique la sección de al menos una luz.";
       if (q.type === "multi" && (!a || !a.length)) msg = "Seleccione al menos una opción.";
-      if ((q.type === "rank" || q.type === "level") && (!a || Object.keys(a).length < q.rows.length)) msg = q.type === "rank" ? "Asigne un número a cada fila." : "Responda todas las filas.";
+      if (q.anyRows && (!a || !Object.keys(a).length)) msg = "Califique al menos una opción.";
+      else if (!q.anyRows && (q.type === "rank" || q.type === "level") && (!a || Object.keys(a).length < q.rows.length)) msg = q.type === "rank" ? "Asigne un número a cada fila." : "Responda todas las filas.";
       if (q.type === "email" && !(a && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a))) msg = "Escriba un correo válido.";
     }
     if (!msg && q.type === "secgrid" && a) q.rows.forEach(r => SEC_PARTS.forEach(([k, lab]) => {
@@ -493,9 +573,10 @@ async function submit() {
 
 function renderEnd(sent, extra) {
   app.innerHTML = `<section class="done">
+    <span class="check" aria-hidden="true">✓</span>
     <span class="eyebrow">Respuestas recibidas</span>
     <p class="big">¡Gracias por su colaboración!</p>
-    <p class="muted">Sus respuestas ayudarán a construir una familia paramétrica de Revit de vigas de MLE (madera laminada encolada) con datos reales del producto ecuatoriano.</p>
+    <p class="muted">Sus respuestas ayudarán a construir una familia paramétrica de Revit de vigas de MLE (madera laminada encolada) con datos reales de productores nacionales.</p>
     ${extra ? `<p class="notice">${esc(extra)}</p>` : ""}
   </section>`;
   window.scrollTo(0, 0);
