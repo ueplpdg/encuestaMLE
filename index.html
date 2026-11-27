@@ -70,6 +70,18 @@ header.top { display: flex; justify-content: space-between; align-items: center;
 .page { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 26px; }
 .page-intro { display: grid; gap: 8px; }
 .page-intro p { color: var(--ink-2); max-width: 64ch; }
+.beamfig { margin: 4px 0 6px; color: var(--ink-2); max-width: 420px; }
+.beamfig svg { width: 100%; height: auto; display: block; }
+.beamfig .vp { color: var(--timber); stroke: var(--timber); }
+.beamfig .vs { stroke: var(--blueprint); }
+.beamfig .tvs { fill: var(--blueprint); }
+.secgrid { display: grid; gap: 10px; }
+.secrow { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface-2); display: grid; gap: 8px; }
+.seclz { font-family: var(--f-mono); font-weight: 600; color: var(--blueprint); }
+.secpart { display: grid; grid-template-columns: 8.5em minmax(0,1fr) auto minmax(0,1fr); gap: 6px; align-items: center; }
+.secpart .x { color: var(--ink-2); }
+.secpart select { padding: 8px 6px; }
+@media (max-width: 420px) { .secpart { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); } .secpart .secl { grid-column: 1 / -1; font-size: .9rem; } }
 .context { background: var(--timber-soft); border-radius: 12px; padding: 16px; color: var(--ink); line-height: 1.55; }
 .q { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; min-width: 0; }
 .q legend { font-weight: 700; font-size: 1.04rem; padding: 0; margin-bottom: 2px; }
@@ -123,10 +135,11 @@ footer { margin-top: 40px; font-size: .82rem; color: var(--ink-2); display: grid
   </footer>
 </div>
 
+<script src="config.js"></script>
 <script>
 /* =================== CONFIGURACIÓN =================== */
-// Pegue aquí la URL de la aplicación web de Google Apps Script (termina en /exec).
-const SCRIPT_URL = "";
+// La URL de Google Apps Script NO va aquí: va en config.js, así no se borra al actualizar esta página.
+const SCRIPT_URL = String(window.SCRIPT_URL || "").trim();   // se define en config.js
 
 /* =================== DATOS COMUNES =================== */
 const PROVINCIAS = ["Pichincha (Quito)", "Guayas (Guayaquil)", "Azuay (Cuenca)", "Tungurahua (Ambato)",
@@ -135,6 +148,10 @@ const PROVINCIAS = ["Pichincha (Quito)", "Guayas (Guayaquil)", "Azuay (Cuenca)",
 const N15 = ["1", "2", "3", "4", "5"];
 const DIFUSION = ["Sí, presencial", "Sí, virtual", "Sí, cualquiera de las dos", "No"];
 const NO_USE = "No y no la usaría";
+const LUCES_B10 = ["2,50 m", "3 m", "4 m", "5 m", "6 m", "Más de 6 m"];
+const LUCES_SEC = ["2,50 m", "3 m", "4 m", "5 m", "6 m"];          // luces de la foto de Pablo
+const BASES_CM = ["6", "8", "9", "10", "12", "13", "14", "15", "16", "18", "20", "Más de 20"];
+const ALTURAS_CM = ["10", "12", "15", "18", "20", "22", "25", "27", "30", "33", "35", "40", "45", "50", "55", "60", "Más de 60"];
 const OTRA_MADERA = "Otro";
 const conProyectos = a => a.B6 && a.B6 !== "Ninguno todavía";   // B8 y B9 solo para quien ya tiene proyectos en madera
 const BARRERAS = ["Costo", "Falta de normativa ecuatoriana específica", "Desconocimiento de sus propiedades",
@@ -162,7 +179,10 @@ const FORM_B = {
           cols: ["No lo uso"].concat(N15) }] },
     { title: "Bloque 2 – Experiencia con MLE (madera laminada encolada)", questions: [
         { id: "B5", short: "Ha usado MLE", type: "single", title: "¿Ha usado MLE (madera laminada encolada) en sus proyectos?",
-          options: ["Sí, en proyectos construidos", "Sí, solo en diseños o anteproyectos", "No, pero la usaría", NO_USE] }] },
+          options: ["Sí, en proyectos construidos", "Sí, solo en diseños o anteproyectos", "No, pero la usaría", NO_USE] },
+        { id: "B5.2", short: "Proveedor principal de MLE", type: "single", when: a => typeof a.B5 === "string" && a.B5.startsWith("Sí"),
+          title: "¿Quién es su principal proveedor de MLE (madera laminada encolada)?",
+          options: ["Madebu", "Madel", "Madetec", "Otro proveedor nacional", "MLE importada", "La fabrica mi propia empresa", "Todavía no la he comprado (solo diseño)"] }] },
     { title: "Motivo", when: a => a.B5 === NO_USE, final: true, questions: [
         { id: "B5.1", short: "Motivos para no usar MLE", type: "level", title: "¿Qué tan importante es cada motivo para no usar MLE (madera laminada encolada)?",
           help: "1 = poco importante · 5 = muy importante. Puede repetir el mismo número.", rows: BARRERAS.concat(["Otro motivo"]), cols: N15 }] },
@@ -184,7 +204,13 @@ const FORM_B = {
         { id: "B10", short: "Luces más frecuentes", type: "level",
           title: "¿Qué luces propone para el modelo arquitectónico de sus proyectos en madera? Si es ingeniero(a) o constructor(a): ¿qué luces le ha tocado ejecutar con mayor frecuencia en sus proyectos?",
           help: "5 = la que usa con mayor frecuencia · 1 = la que usa con menor frecuencia. Puede repetir el mismo número.",
-          rows: ["3 m", "4 m", "5 m", "6 m", "Más de 6 m"], cols: N15 },
+          rows: LUCES_B10, cols: N15 }] },
+    { title: "Bloque 5 – Secciones de vigas que usa", when: a => a.B5 !== NO_USE && conProyectos(a), questions: [
+        { id: "B10.1", short: "Sección más usada", type: "secgrid", figure: true,
+          title: "Según su experiencia, ¿qué sección (base × altura) usa con mayor frecuencia para cada luz?",
+          help: "Medidas en centímetros. Llene solo las luces que ha usado y deje en blanco las demás. Si no recuerda la medida exacta, elija la más cercana.",
+          rows: LUCES_SEC }] },
+    { title: "Bloque 6 – Madera y barreras", when: a => a.B5 !== NO_USE, questions: [
         { id: "B11", short: "Tipo de madera", type: "multi", title: "¿Qué tipo de madera usa (o usaría) con frecuencia para la ejecución de sus proyectos con MLE (madera laminada encolada) o estructura de madera?",
           help: "Puede marcar más de una opción.",
           options: ["Pino", "Teca", "Seique", "Eucalipto", OTRA_MADERA] },
@@ -192,7 +218,7 @@ const FORM_B = {
           title: "Especifique el otro tipo de madera", placeholder: "Por ejemplo: laurel, chanul, guayacán…" },
         { id: "B12", short: "Barreras", type: "level", title: "¿Qué importancia tiene para usted cada una de estas barreras que limitan el uso de elementos estructurales de madera?",
           help: "1 = poco importante · 5 = muy importante. Puede repetir el mismo número.", rows: BARRERAS, cols: N15 }] },
-    { title: "Bloque 5 – Modelado de estructuras de madera", when: a => a.B5 !== NO_USE, questions: [
+    { title: "Bloque 7 – Modelado de estructuras de madera", when: a => a.B5 !== NO_USE, questions: [
         { id: "B13", short: "Representación en el modelo", type: "multi", title: "¿Cómo representa (o representaría) los elementos estructurales de madera en su modelo?",
           help: "Puede marcar más de una opción.",
           options: ["Con un objeto genérico del programa", "Con una familia u objeto de otro material, adaptado", "Con una familia u objeto propio, creado por mí o por mi oficina",
@@ -200,13 +226,13 @@ const FORM_B = {
         { id: "B14", short: "Fuente de propiedades", type: "multi", title: "¿De dónde obtiene las propiedades de la madera estructural (secciones, módulo de elasticidad, resistencias)?",
           help: "Marque todas las que apliquen.",
           options: ["Fichas técnicas del fabricante", "Normas ecuatorianas (NEC-SE-MD)", "Normas extranjeras", "Bibliografía o tesis", "Asumo valores de referencia", "No las incorporo al modelo"] }] },
-    { title: "Bloque 6 – Información que necesita", when: a => a.B5 !== NO_USE, questions: [
+    { title: "Bloque 8 – Información que necesita", when: a => a.B5 !== NO_USE, questions: [
         { id: "B15", short: "Importancia del dato", type: "level", title: "En un objeto de viga de madera estructural, ¿qué importancia tiene cada dato?",
           help: "1 = nada importante · 5 = imprescindible. Puede repetir el mismo número.", rows: DATOS, cols: N15 },
         { id: "B16", short: "Propósito del dato", type: "checkmatrix", title: "¿Para qué propósitos necesita cada dato?",
           help: "Marque los propósitos que correspondan en cada fila. Deje la fila sin marcar si no lo necesita.", rows: DATOS,
           cols: ["Diseño y coordinación", "Cuantificación", "Adquisición al fabricante"], required: false }] },
-    { title: "Bloque 7 – Percepción sobre la información", when: a => a.B5 !== NO_USE, questions: [
+    { title: "Bloque 9 – Percepción sobre la información", when: a => a.B5 !== NO_USE, questions: [
         { id: "B17", short: "Grado de acuerdo", type: "level", title: "Indique su grado de acuerdo con cada afirmación",
           help: "1 = totalmente en desacuerdo · 5 = totalmente de acuerdo.",
           rows: ["Transcribo manualmente al modelo los datos del fabricante de la madera.",
@@ -214,7 +240,7 @@ const FORM_B = {
                  "He tenido errores u omisiones en cantidades o especificaciones de elementos de madera por falta de información en el modelo.",
                  "Al exportar el modelo (IFC o programas de análisis), las propiedades de la madera se pierden o deben reingresarse.",
                  "Sería útil contar con objetos de madera estructural con información verificada del producto nacional."], cols: N15 }] },
-    { title: "Bloque 8 – Cierre", when: a => a.B5 !== NO_USE, questions: [
+    { title: "Bloque 10 – Cierre", when: a => a.B5 !== NO_USE, questions: [
         { id: "B18", short: "Usaría la familia", type: "single", title: "¿Usaría una familia de Revit de vigas de MLE (madera laminada encolada) con información verificada del producto nacional?",
           options: ["Sí", "Tal vez", "No"] },
         { id: "B19", short: "Asistiría a la difusión", type: "single",
@@ -291,12 +317,31 @@ function renderPage(keep) {
 function reqOf(q) { return q.required !== false; }
 function shown(q) { return !q.when || q.when(state.answers); }
 
+const BEAM_FIG = `<figure class="beamfig" aria-hidden="true"><svg viewBox="0 0 340 150" role="img">
+  <g stroke="currentColor" fill="none" stroke-width="1.4">
+    <rect x="8" y="22" width="10" height="10" fill="currentColor"/><rect x="200" y="22" width="10" height="10" fill="currentColor"/>
+    <rect x="8" y="104" width="10" height="10" fill="currentColor"/><rect x="200" y="104" width="10" height="10" fill="currentColor"/>
+    <line x1="18" y1="27" x2="200" y2="27" stroke-width="5" class="vp"/><line x1="18" y1="109" x2="200" y2="109" stroke-width="5" class="vp"/>
+    <line x1="58" y1="32" x2="58" y2="104" stroke-width="2.5" class="vs"/><line x1="109" y1="32" x2="109" y2="104" stroke-width="2.5" class="vs"/><line x1="160" y1="32" x2="160" y2="104" stroke-width="2.5" class="vs"/>
+    <rect x="262" y="34" width="34" height="70" class="vp"/>
+    <line x1="262" y1="114" x2="296" y2="114"/><line x1="306" y1="34" x2="306" y2="104"/>
+  </g>
+  <g font-size="10" fill="currentColor" font-family="IBM Plex Mono, monospace">
+    <text x="18" y="14">Viga principal (entre columnas)</text>
+    <text x="18" y="132" class="tvs">Vigas secundarias: las líneas azules,</text>
+    <text x="18" y="145" class="tvs">apoyadas entre las principales</text>
+    <text x="252" y="22">Sección</text>
+    <text x="270" y="128">b</text><text x="312" y="72">h</text>
+  </g></svg></figure>`;
+const SEC_PARTS = [["P", "Viga principal"], ["S", "Viga secundaria"]];
+const secVal = (o, k) => o && o[k + "b"] && o[k + "h"] ? `${o[k + "b"]} × ${o[k + "h"]} cm` : "";
+
 function renderQuestion(q) {
   if (q.type === "header") return `<div class="subhead">${esc(q.title)}</div>`;
   const a = state.answers[q.id];
   const name = "q_" + q.id.replace(/\W/g, "_");
   const head = `<legend><span class="qid">${esc(q.id === "C" ? "" : q.id)}</span>${esc(q.title)}${reqOf(q) ? '<span class="req" aria-hidden="true">*</span>' : ""}</legend>
-    ${q.help ? `<p class="help">${esc(q.help)}</p>` : ""}`;
+    ${q.help ? `<p class="help">${esc(q.help)}</p>` : ""}${q.figure ? BEAM_FIG : ""}`;
   let body = "";
   if (q.type === "single" || q.type === "multi") {
     const t = q.type === "single" ? "radio" : "checkbox";
@@ -325,6 +370,15 @@ function renderQuestion(q) {
           const id = `${name}_${ri}_${ci}`; const checked = a && Array.isArray(a[r]) && a[r].includes(c);
           return `<label for="${id}"><input type="checkbox" id="${id}" value="${esc(c)}" data-row="${esc(r)}" ${checked ? "checked" : ""}><span>${esc(c)}</span></label>`;
         }).join("")}</div></div>`).join("")}</div>`;
+  } else if (q.type === "secgrid") {
+    body = `<div class="secgrid">${q.rows.map((r, ri) => `
+      <div class="secrow"><span class="seclz">Luz ${esc(r)}</span>
+        ${SEC_PARTS.map(([k, lab]) => {
+          const o = (a && a[r]) || {};
+          const sel = (dim, opts, ph) => `<select aria-label="${esc(lab)} ${esc(r)} ${ph}" data-row="${esc(r)}" data-k="${k + dim}"><option value="">${ph}</option>${opts.map(v => `<option ${o[k + dim] === v ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>`;
+          return `<div class="secpart"><span class="secl">${esc(lab)}</span>${sel("b", BASES_CM, "base b")}<span class="x">×</span>${sel("h", ALTURAS_CM, "altura h")}</div>`;
+        }).join("")}
+      </div>`).join("")}</div>`;
   } else if (q.type === "text") {
     body = `<input type="text" id="${name}" name="${name}" maxlength="120" placeholder="${esc(q.placeholder || "Escriba aquí")}" value="${a ? esc(a) : ""}">`;
   } else if (q.type === "email") {
@@ -364,6 +418,12 @@ function bindInputs(page) {
       }
       cur[i.dataset.row] = i.value; state.answers[q.id] = cur; save();
     }));
+    if (q.type === "secgrid") fs.querySelectorAll("select").forEach(el => el.addEventListener("change", () => {
+      const cur = JSON.parse(JSON.stringify(state.answers[q.id] || {}));
+      const row = cur[el.dataset.row] || (cur[el.dataset.row] = {});
+      if (el.value) row[el.dataset.k] = el.value; else delete row[el.dataset.k];
+      state.answers[q.id] = cur; save();
+    }));
     if (q.type === "checkmatrix") fs.querySelectorAll("input").forEach(i => i.addEventListener("change", () => {
       const cur = Object.assign({}, state.answers[q.id] || {});
       cur[i.dataset.row] = Array.from(fs.querySelectorAll(`input[data-row="${CSS.escape(i.dataset.row)}"]:checked`)).map(x => x.value);
@@ -382,10 +442,14 @@ function validate(page) {
     if (reqOf(q)) {
       if ((q.type === "single" || q.type === "select") && !a) msg = "Seleccione una opción.";
       if (q.type === "text" && !(a && a.trim())) msg = "Escriba una respuesta.";
+      if (q.type === "secgrid" && !q.rows.some(r => SEC_PARTS.some(([k]) => secVal(a && a[r], k)))) msg = "Indique la sección de al menos una luz.";
       if (q.type === "multi" && (!a || !a.length)) msg = "Seleccione al menos una opción.";
       if ((q.type === "rank" || q.type === "level") && (!a || Object.keys(a).length < q.rows.length)) msg = q.type === "rank" ? "Asigne un número a cada fila." : "Responda todas las filas.";
       if (q.type === "email" && !(a && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a))) msg = "Escriba un correo válido.";
     }
+    if (!msg && q.type === "secgrid" && a) q.rows.forEach(r => SEC_PARTS.forEach(([k, lab]) => {
+      const o = a[r] || {}; if (!msg && (!!o[k + "b"]) !== (!!o[k + "h"])) msg = `${lab}, luz ${r}: elija la base y también la altura.`;
+    }));
     if (!msg && q.exact && a && a.length && a.length !== q.exact) msg = `Marque exactamente ${q.exact} opciones.`;
     if (msg) { showErr(fs, msg); if (!first) first = fs; }
   });
@@ -399,6 +463,7 @@ function flatten() {
     if (q.type === "header" || !shown(q)) return;
     const a = state.answers[q.id]; const label = `${q.id} ${q.short}`;
     if (q.type === "rank" || q.type === "level") q.rows.forEach(r => { out[`${q.id} ${q.short} – ${r}`] = a && a[r] ? a[r] : ""; });
+    else if (q.type === "secgrid") q.rows.forEach(r => SEC_PARTS.forEach(([k, lab]) => { out[`${q.id} ${q.short} – ${r} – ${lab.toLowerCase()} (b × h)`] = secVal(a && a[r], k); }));
     else if (q.type === "checkmatrix") q.rows.forEach(r => { out[`${q.id} ${q.short} – ${r}`] = a && a[r] ? a[r].join("; ") : ""; });
     else if (Array.isArray(a)) out[label] = a.join("; ");
     else out[label] = a || "";
@@ -413,7 +478,7 @@ async function submit() {
   const pending = safeGet("mle-pending") || [];
   if (!SCRIPT_URL) {
     pending.push(payload); safeSet("mle-pending", pending); safeDel("mle-draft-" + state.form.key);
-    return renderEnd(true, "Modo de prueba: la página aún no está conectada a Google Sheets, así que la respuesta quedó guardada solo en este navegador.");
+    return renderEnd(true, "Modo de prueba: falta pegar la URL de Google Apps Script en el archivo config.js del repositorio. La respuesta quedó guardada en este navegador y se enviará sola a Google Sheets la próxima vez que abra la encuesta, cuando ya esté conectada.");
   }
   try {
     await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
@@ -430,7 +495,7 @@ function renderEnd(sent, extra) {
   app.innerHTML = `<section class="done">
     <span class="eyebrow">Respuestas recibidas</span>
     <p class="big">¡Gracias por su colaboración!</p>
-    <p class="muted">Sus respuestas ayudarán a construir una familia BIM de vigas de MLE (madera laminada encolada) con datos reales del producto ecuatoriano.</p>
+    <p class="muted">Sus respuestas ayudarán a construir una familia paramétrica de Revit de vigas de MLE (madera laminada encolada) con datos reales del producto ecuatoriano.</p>
     ${extra ? `<p class="notice">${esc(extra)}</p>` : ""}
   </section>`;
   window.scrollTo(0, 0);
