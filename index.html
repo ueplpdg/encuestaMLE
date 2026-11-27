@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Encuesta MLE Profesionales</title>
+<title>Encuesta a profesionales – MLE (madera laminada encolada)</title>
 <meta name="description" content="Encuesta de la tesis sobre vigas de MLE (madera laminada encolada) en Ecuador: cuestionario para arquitectos, ingenieros civiles y constructores.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,10 +110,10 @@ footer { margin-top: 40px; font-size: .82rem; color: var(--ink-2); display: grid
 </style>
 </head>
 <body>
-<div class="glulam" aria-hidden="true"><span>MLE · GL24h · 90 × 342 mm · 9 láminas</span></div>
+<div class="glulam" aria-hidden="true"><span>Madera laminada encolada · 9 láminas</span></div>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><b>Vigas MLE</b><span class="dot">·</span><span class="sub">UCuenca · Gerencia de Proyectos BIM</span></div>
+    <div class="brand"><b>Vigas de MLE (madera laminada encolada)</b><span class="dot">·</span><span class="sub">UCuenca · Gerencia de Proyectos BIM</span></div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar tema claro u oscuro">Tema</button>
   </header>
   <main id="app"></main>
@@ -126,22 +126,17 @@ footer { margin-top: 40px; font-size: .82rem; color: var(--ink-2); display: grid
 <script>
 /* =================== CONFIGURACIÓN =================== */
 // Pegue aquí la URL de la aplicación web de Google Apps Script (termina en /exec).
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxm2FGxT3tmTit5Pu8UEkZnDEDEvN4NJ_1pwLIWIh0G2ypWSfLSpbnmF4_JMVMpi9EP/exec";
+const SCRIPT_URL = "";
 
 /* =================== DATOS COMUNES =================== */
 const PROVINCIAS = ["Pichincha (Quito)", "Guayas (Guayaquil)", "Azuay (Cuenca)", "Tungurahua (Ambato)",
   "Manabí (Portoviejo, Manta)", "Imbabura (Ibarra)", "Loja (Loja)", "Santo Domingo de los Tsáchilas",
   "Cañar (Azogues)", "Otra provincia"];
 const N15 = ["1", "2", "3", "4", "5"];
-/* Secciones típicas con sustento:
-   Chile – Arauco Hilam, ficha "Madera laminada estándar" (NCh2148 / NCh2165, clase MLE 20c), largo 12 m.
-   Europa – Hasslacher, BSH/glulam: anchos 80–280 mm cada 20 mm, alturas múltiplos de 40 mm (EN 14080).
-   Escandinavia – Swedish Wood, The Glulam Handbook vol. 1 (2024): anchos 90/115/140/165 mm, alturas múltiplos de 45 mm. */
 const DIFUSION = ["Sí, presencial", "Sí, virtual", "Sí, cualquiera de las dos", "No"];
 const NO_USE = "No y no la usaría";
-const SIN_PROYECTOS = "Todavía no he usado MLE ni estructura de madera";
 const OTRA_MADERA = "Otro";
-const conProyectos = a => !(Array.isArray(a.B8) && a.B8.includes(SIN_PROYECTOS));
+const conProyectos = a => a.B6 && a.B6 !== "Ninguno todavía";   // B8 y B9 solo para quien ya tiene proyectos en madera
 const BARRERAS = ["Costo", "Falta de normativa ecuatoriana específica", "Desconocimiento de sus propiedades",
   "Poca oferta o pocos proveedores", "Falta de información técnica de los fabricantes",
   "Falta de objetos BIM o bibliotecas para modelarla", "Preferencia del cliente por hormigón o acero",
@@ -155,7 +150,7 @@ const DATOS = ["Dimensiones (base, altura, longitud)", "Especie de madera", "Cla
 const FORM_B = {
   key: "B", name: "Encuesta para profesionales", sheet: "Encuesta profesionales",
   title: "Uso e información de estructuras de madera y MLE (madera laminada encolada)",
-  intro: "Este cuestionario forma parte del trabajo de titulación de la Maestría en Gerencia de Proyectos BIM de la Universidad de Cuenca. Busca conocer cómo usan y representan los profesionales los elementos estructurales de madera, en especial las vigas de MLE (madera laminada encolada), qué problemas de información enfrentan y qué datos necesitan. Está dirigido a arquitectos, ingenieros civiles y constructores. Es anónimo y las respuestas se usarán solo con fines académicos. Todas las preguntas son de selección. Tiempo estimado: 8 a 10 minutos.",
+  intro: "Este cuestionario forma parte del trabajo de titulación de la Maestría en Gerencia de Proyectos BIM de la Universidad de Cuenca. Busca conocer cómo usan y representan los profesionales los elementos estructurales de madera, en especial las vigas de MLE (madera laminada encolada), qué problemas de información enfrentan y qué datos necesitan. Está dirigido a arquitectos, ingenieros civiles y constructores. Es anónimo y las respuestas se usarán solo con fines académicos. Casi todas las preguntas son de selección. Tiempo estimado: 10 a 12 minutos.",
   pages: [
     { title: "Bloque 1 – Perfil", questions: [
         { id: "B1", short: "Profesión", type: "single", title: "Profesión", options: ["Arquitecto/a", "Ingeniero/a civil", "Constructor/a", "Otra profesión"] },
@@ -180,17 +175,17 @@ const FORM_B = {
           help: "1 = muy poco frecuente · 5 = muy frecuente. Puede repetir el mismo número.",
           rows: ["Vigas de entrepiso", "Vigas de cubierta", "Columnas o pilares", "Cerchas o armaduras", "Paneles de piso o pared"], cols: N15 }] },
     { title: "Bloque 4 – Sus proyectos en madera", when: a => a.B5 !== NO_USE, questions: [
-        { id: "B8", short: "Tipos de edificación", type: "multi", title: "¿En qué tipos de edificaciones ha usado MLE (madera laminada encolada) o estructura de madera?",
-          help: "Puede marcar más de una opción.", exclusive: SIN_PROYECTOS,
-          options: ["Vivienda", "Oficinas", "Pérgolas", "Edificios institucionales", "Hoteles", "Clubes campestres", "Otro tipo de edificación", SIN_PROYECTOS] },
+        { id: "B8", short: "Tipos de edificación", type: "multi", when: conProyectos, title: "¿En qué tipos de edificaciones ha usado MLE (madera laminada encolada) o estructura de madera?",
+          help: "Puede marcar más de una opción.",
+          options: ["Vivienda", "Oficinas", "Pérgolas", "Edificios institucionales", "Hoteles", "Clubes campestres", "Otro tipo de edificación"] },
         { id: "B9", short: "Número máximo de pisos", type: "single", when: conProyectos,
           title: "En las edificaciones en que ha usado MLE (madera laminada encolada) o estructura de madera, ¿hasta cuántos pisos ha tenido su proyecto?",
           options: ["1 planta", "2 plantas", "3 plantas", "Más de 3 plantas"] },
         { id: "B10", short: "Luces más frecuentes", type: "level",
-          title: "¿Qué luces propone para el modelo arquitectónico de sus proyectos en madera? Si es ingeniero(a) o constructor(a): ¿qué luces le ha tocado ejecutar con mayor frecuencia?",
+          title: "¿Qué luces propone para el modelo arquitectónico de sus proyectos en madera? Si es ingeniero(a) o constructor(a): ¿qué luces le ha tocado ejecutar con mayor frecuencia en sus proyectos?",
           help: "5 = la que usa con mayor frecuencia · 1 = la que usa con menor frecuencia. Puede repetir el mismo número.",
           rows: ["3 m", "4 m", "5 m", "6 m", "Más de 6 m"], cols: N15 },
-        { id: "B11", short: "Tipo de madera", type: "multi", title: "¿Qué tipo de madera usa (o usaría) con frecuencia para sus proyectos con MLE (madera laminada encolada) o estructura de madera?",
+        { id: "B11", short: "Tipo de madera", type: "multi", title: "¿Qué tipo de madera usa (o usaría) con frecuencia para la ejecución de sus proyectos con MLE (madera laminada encolada) o estructura de madera?",
           help: "Puede marcar más de una opción.",
           options: ["Pino", "Teca", "Seique", "Eucalipto", OTRA_MADERA] },
         { id: "B11.1", short: "Otro tipo de madera", type: "text", when: a => Array.isArray(a.B11) && a.B11.includes(OTRA_MADERA),
@@ -226,7 +221,7 @@ const FORM_B = {
           title: "¿Estaría dispuesto(a) a asistir a una reunión o clase, virtual o presencial, para la difusión del estudio y del desarrollo de la familia?",
           options: DIFUSION }] },
     { title: "Invitación", when: a => a.B5 !== NO_USE && typeof a.B19 === "string" && a.B19.startsWith("Sí"),
-      intro: "Le enviaremos la fecha y el enlace o lugar de la reunión. Este es el único dato que se escribe en el cuestionario.",
+      intro: "Le enviaremos la fecha y el enlace o lugar de la reunión. Su correo se usará solo para esta invitación.",
       questions: [
         { id: "B20", short: "Correo para la invitación", type: "email", title: "Correo electrónico para enviarle la invitación" }] }
   ]
