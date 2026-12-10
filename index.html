@@ -307,7 +307,7 @@ const FORM_B = {
           help: "1 = nada importante · 5 = imprescindible. Puede repetir el mismo número.", rows: DATOS, cols: N15 },
         { id: "B14", short: "Propósito del dato", type: "checkmatrix", title: "¿Para qué propósitos necesita cada dato? (opcional)",
           help: "Marque los propósitos que correspondan en cada fila. Deje la fila sin marcar si no lo necesita.", rows: DATOS,
-          cols: ["Diseño y coordinación", "Cuantificación", "Adquisición al fabricante"], required: false }] },
+          cols: ["Diseño y coordinación", "Cantidades y presupuesto", "Compra al fabricante"], required: false }] },
     { title: "Bloque 7 – Barreras y percepción", when: a => a.B5 !== NO_USE, questions: [
         { id: "B15", short: "Barreras principales", type: "multi", max: 3,
           title: "¿Cuáles son las principales barreras que limitan el uso de elementos estructurales de madera?",
